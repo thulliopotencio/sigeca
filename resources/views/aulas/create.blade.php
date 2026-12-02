@@ -1,4 +1,4 @@
-@extends('layouts.app')
+/@extends('layouts.app')
 
 @section('title', 'Cadastrar Aula')
 
@@ -32,7 +32,7 @@
                                 </div>
                             </div>
 
-                            <div class="d-flex flex-wrap gap-2">
+                            <div class="d-flex flex-column flex-sm-row flex-wrap gap-2 aula-form-topo-acoes">
                                 @if (\Illuminate\Support\Facades\Route::has('aulas.index'))
                                     <a href="{{ route('aulas.index', $curso->id) }}"
                                         class="btn btn-outline-light fw-semibold px-3 py-2 rounded-3 aula-form-btn-topo">
@@ -473,6 +473,16 @@
 
             .aula-form-hero-titulo {
                 font-size: 1.3rem;
+            }
+
+            .aula-form-topo-acoes,
+            .aula-form-topo-acoes .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .aula-form-upload-box {
+                padding: 14px 12px;
             }
 
             .aula-form-elemento .card-footer .btn {
