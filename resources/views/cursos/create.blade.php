@@ -418,6 +418,17 @@
             margin-bottom: 6px;
         }
 
+        .cursos-input-group {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .cursos-input-group>.form-control,
+        .cursos-input-group>.form-select {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
         .cursos-input-group:focus-within .input-group-text {
             border-color: #86b7fe;
             color: #0d6efd;
@@ -468,30 +479,34 @@
                 overflow-x: hidden !important;
             }
 
+            .cursos-create-wrapper> :first-child:not(.cursos-create-main):not(.is-open):not(.show):not(.active),
+            .cursos-create-wrapper>aside:not(.is-open):not(.show):not(.active),
+            .cursos-create-wrapper>nav:not(.is-open):not(.show):not(.active) {
+                display: none !important;
+            }
+
+            .cursos-create-wrapper> :first-child.is-open,
+            .cursos-create-wrapper> :first-child.show,
+            .cursos-create-wrapper> :first-child.active,
             .sigeca-sidebar,
-            #sidebar,
-            .cursos-create-wrapper>aside,
-            .cursos-create-wrapper>nav {
+            #sidebar {
                 position: fixed !important;
                 top: 0;
                 left: 0;
                 bottom: 0;
                 width: 250px !important;
                 min-width: 250px !important;
+                max-width: 80vw !important;
                 height: 100vh !important;
-                transform: translateX(-100%) !important;
-                transition: transform 0.22s ease;
                 z-index: 1050;
                 overflow-y: auto;
             }
 
-            .sigeca-sidebar.is-open,
-            .sigeca-sidebar.show,
-            .sigeca-sidebar.active,
-            #sidebar.is-open,
-            #sidebar.show,
-            #sidebar.active {
-                transform: translateX(0) !important;
+            .cursos-create-wrapper>aside:not(.is-open):not(.show):not(.active),
+            .cursos-create-wrapper>nav:not(.is-open):not(.show):not(.active),
+            .sigeca-sidebar:not(.is-open):not(.show):not(.active),
+            #sidebar:not(.is-open):not(.show):not(.active) {
+                transform: translateX(-100%) !important;
             }
 
             .cursos-create-main,
@@ -519,6 +534,11 @@
 
             .cursos-hero-titulo {
                 font-size: 1.3rem;
+            }
+
+            .cursos-btn-voltar {
+                width: 100%;
+                justify-content: center;
             }
 
             .cursos-create-form .card-footer .btn {
