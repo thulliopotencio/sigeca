@@ -1,3 +1,7 @@
+@php
+    $usuarioAtual = auth()->user();
+@endphp
+
 <nav class="sigeca-sidebar" id="sidebar" aria-label="Menu principal">
 
     <div class="sigeca-sidebar-brand">
@@ -12,74 +16,103 @@
     <div class="sigeca-sidebar-menu">
 
         {{-- DASHBOARD --}}
-        <a href="{{ route('dashboard') }}"
-            class="sigeca-nav-link nav-cor-dashboard {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-house-door-fill"></i></span>
-            <span class="sigeca-nav-text">Dashboard</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('dashboard'))
+            <a href="{{ route('dashboard') }}"
+                class="sigeca-nav-link nav-cor-dashboard {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-house-door-fill"></i></span>
+                <span class="sigeca-nav-text">Dashboard</span>
+            </a>
+        @endif
 
         {{-- FAMÍLIAS --}}
-        <a href="{{ route('familias.index') }}"
-            class="sigeca-nav-link nav-cor-familias {{ request()->routeIs('familias.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-people-fill"></i></span>
-            <span class="sigeca-nav-text">Famílias</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('familias'))
+            <a href="{{ route('familias.index') }}"
+                class="sigeca-nav-link nav-cor-familias {{ request()->routeIs('familias.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-people-fill"></i></span>
+                <span class="sigeca-nav-text">Famílias</span>
+            </a>
+        @endif
 
         {{-- PESSOAS --}}
-        <a href="{{ route('pessoas.index') }}"
-            class="sigeca-nav-link nav-cor-pessoas {{ request()->routeIs('pessoas.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-person-vcard-fill"></i></span>
-            <span class="sigeca-nav-text">Pessoas</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('pessoas'))
+            <a href="{{ route('pessoas.index') }}"
+                class="sigeca-nav-link nav-cor-pessoas {{ request()->routeIs('pessoas.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-person-vcard-fill"></i></span>
+                <span class="sigeca-nav-text">Pessoas</span>
+            </a>
+        @endif
 
         {{-- TRATAMENTO ESPIRITUAL --}}
-        <a href="{{ route('tratamentos-espirituais.index') }}"
-            class="sigeca-nav-link nav-cor-tratamento {{ request()->routeIs('tratamentos-espirituais.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-heart-fill"></i></span>
-            <span class="sigeca-nav-text">Tratamento Espiritual</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('tratamento_espiritual'))
+            <a href="{{ route('tratamentos-espirituais.index') }}"
+                class="sigeca-nav-link nav-cor-tratamento {{ request()->routeIs('tratamentos-espirituais.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-heart-fill"></i></span>
+                <span class="sigeca-nav-text">Tratamento Espiritual</span>
+            </a>
+        @endif
 
         {{-- EVENTOS --}}
-        <a href="{{ route('eventos.index') }}"
-            class="sigeca-nav-link nav-cor-eventos {{ request()->routeIs('eventos.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-calendar-event-fill"></i></span>
-            <span class="sigeca-nav-text">Eventos</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('eventos'))
+            <a href="{{ route('eventos.index') }}"
+                class="sigeca-nav-link nav-cor-eventos {{ request()->routeIs('eventos.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-calendar-event-fill"></i></span>
+                <span class="sigeca-nav-text">Eventos</span>
+            </a>
+        @endif
 
         {{-- GLOBAL KARDEC (CURSOS) --}}
-        <a href="{{ route('cursos.index') }}"
-            class="sigeca-nav-link nav-cor-kardec {{ request()->routeIs('cursos.*') || request()->routeIs('matriculas.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span>
-            <span class="sigeca-nav-text">Global Kardec</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('cursos'))
+            <a href="{{ route('cursos.index') }}"
+                class="sigeca-nav-link nav-cor-kardec {{ request()->routeIs('cursos.*') || request()->routeIs('matriculas.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-journal-bookmark-fill"></i></span>
+                <span class="sigeca-nav-text">Global Kardec</span>
+            </a>
+        @endif
 
         {{-- MANTIMENTOS --}}
-        <a href="{{ route('mantimentos.index') }}"
-            class="sigeca-nav-link nav-cor-mantimentos {{ request()->routeIs('mantimentos.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-box-seam-fill"></i></span>
-            <span class="sigeca-nav-text">Mantimentos</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('mantimentos'))
+            <a href="{{ route('mantimentos.index') }}"
+                class="sigeca-nav-link nav-cor-mantimentos {{ request()->routeIs('mantimentos.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-box-seam-fill"></i></span>
+                <span class="sigeca-nav-text">Mantimentos</span>
+            </a>
+        @endif
 
         {{-- KITS (CENTRALIZA KITS, MONTAGEM E DISTRIBUIÇÃO) --}}
-        <a href="{{ route('kits.index') }}"
-            class="sigeca-nav-link nav-cor-kits {{ request()->routeIs('kits.*') || request()->routeIs('montagens-kits.*') || request()->routeIs('distribuicoes-kits.index', 'distribuicoes-kits.create', 'distribuicoes-kits.show') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-box2-heart-fill"></i></span>
-            <span class="sigeca-nav-text">Kits</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('kits'))
+            <a href="{{ route('kits.index') }}"
+                class="sigeca-nav-link nav-cor-kits {{ request()->routeIs('kits.*') || request()->routeIs('montagens-kits.*') || request()->routeIs('distribuicoes-kits.index', 'distribuicoes-kits.create', 'distribuicoes-kits.show') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-box2-heart-fill"></i></span>
+                <span class="sigeca-nav-text">Kits</span>
+            </a>
+        @endif
 
         {{-- CENTRAL DE RELATÓRIOS --}}
-        <a href="{{ route('relatorios.index') }}"
-            class="sigeca-nav-link nav-cor-relatorios {{ request()->routeIs('relatorios.*') || request()->routeIs('distribuicoes-kits.relatorio-familias') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-bar-chart-fill"></i></span>
-            <span class="sigeca-nav-text">Relatórios</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('relatorios'))
+            <a href="{{ route('relatorios.index') }}"
+                class="sigeca-nav-link nav-cor-relatorios {{ request()->routeIs('relatorios.*') || request()->routeIs('distribuicoes-kits.relatorio-familias') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-bar-chart-fill"></i></span>
+                <span class="sigeca-nav-text">Relatórios</span>
+            </a>
+        @endif
 
         {{-- MOVIMENTAÇÕES DE ESTOQUE --}}
-        <a href="{{ route('movimentacoes-estoque.index') }}"
-            class="sigeca-nav-link nav-cor-movimentacoes {{ request()->routeIs('movimentacoes-estoque.*') ? 'active' : '' }}">
-            <span class="sigeca-nav-icon"><i class="bi bi-arrow-left-right"></i></span>
-            <span class="sigeca-nav-text">Movimentações</span>
-        </a>
+        @if ($usuarioAtual?->temModulo('movimentacoes'))
+            <a href="{{ route('movimentacoes-estoque.index') }}"
+                class="sigeca-nav-link nav-cor-movimentacoes {{ request()->routeIs('movimentacoes-estoque.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-arrow-left-right"></i></span>
+                <span class="sigeca-nav-text">Movimentações</span>
+            </a>
+        @endif
+
+        {{-- USUÁRIOS E ACESSOS (APENAS ADMINISTRADOR) --}}
+        @if (($usuarioAtual?->is_admin ?? false) && \Illuminate\Support\Facades\Route::has('usuarios.index'))
+            <a href="{{ route('usuarios.index') }}"
+                class="sigeca-nav-link nav-cor-usuarios {{ request()->routeIs('usuarios.*') ? 'active' : '' }}">
+                <span class="sigeca-nav-icon"><i class="bi bi-shield-lock-fill"></i></span>
+                <span class="sigeca-nav-text">Usuários e Acessos</span>
+            </a>
+        @endif
 
     </div>
 
@@ -99,7 +132,8 @@
                     <stop offset="100%" stop-color="#818cf8" stop-opacity="0.18" />
                 </linearGradient>
 
-                <linearGradient id="sigecaWaveGlowLine" x1="0%" y1="85%" x2="100%" y2="25%">
+                <linearGradient id="sigecaWaveGlowLine" x1="0%" y1="85%" x2="100%"
+                    y2="25%">
                     <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.12" />
                     <stop offset="45%" stop-color="#e0f2fe" stop-opacity="0.92" />
                     <stop offset="82%" stop-color="#e9d5ff" stop-opacity="0.65" />
@@ -301,6 +335,10 @@
 
     .nav-cor-movimentacoes {
         --tile-bg: #06b6d4;
+    }
+
+    .nav-cor-usuarios {
+        --tile-bg: #0ea5e9;
     }
 
     /* ONDAS DECORATIVAS LUMINOSAS NA BASE */
